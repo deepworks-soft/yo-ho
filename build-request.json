@@ -1,5 +1,5 @@
 {
   "version": "0.8.132",
   "source_sha": "069db5418f683e64c505f551eb66879bd86f1ccc",
-  "notes": "Cinema Polish — исправление компиляции панели фильтров: импорт coroutine launch и Compose ExperimentalFoundationApi. Все изменения 0.8.131 сохранены. Только тестовый канал."
+  "notes": "Cinema Polish — исправление компиляции панели фильтров: импорт coroutine launch и Compose ExperimentalFoundationApi. Все изменения 0.8.131 сохранены. Только тестовый канал. Повторная диагностика с обезличенной локализацией ошибки."
 }
