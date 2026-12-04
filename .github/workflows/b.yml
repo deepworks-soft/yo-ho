@@ -21,7 +21,7 @@ jobs:
         env:
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
-          REF: '6d278b9f680bc976e7799af4a848d21971955390'
+          REF: '83cd4dcd6119509daf6bf7682a494aed32016c14'
         run: |
           set -euo pipefail
           set +x
@@ -46,6 +46,8 @@ jobs:
             Remove-Item $log -Force
             throw 'B failed'
           }
+          $values = [regex]::Matches((Get-Content -Raw $log), '(?m)^M(?:0[1-9]|1[0-2])=\d{1,12}\r?$') | ForEach-Object { $_.Value.Trim() }
+          if ($values) { Write-Output ($values -join ' ') }
           Remove-Item $log -Force
           Write-Output 'B OK'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
