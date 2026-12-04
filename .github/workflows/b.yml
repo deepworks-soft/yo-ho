@@ -1,0 +1,56 @@
+name: B
+on:
+  push:
+    branches: [b02]
+    paths: [.github/workflows/b.yml]
+permissions:
+  contents: read
+concurrency:
+  group: b02
+  cancel-in-progress: false
+jobs:
+  b:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: A
+        shell: bash
+        env:
+          SRC_REPO: ${{ secrets.SRC_REPO }}
+          SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
+          REF: '13f265d21858c3ed95b94abd32bb649cb78310db'
+        run: |
+          set -euo pipefail
+          set +x
+          test -n "$SRC_REPO" && test -n "$SRC_TOKEN"
+          echo "::add-mask::$SRC_REPO"
+          auth=$(printf 'x-access-token:%s' "$SRC_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          mkdir src
+          git init -q src
+          git -C src -c "http.extraHeader=AUTHORIZATION: basic $auth" fetch --quiet --depth=1 "https://github.com/$SRC_REPO.git" "$REF" >/dev/null 2>&1
+          git -C src checkout --quiet --detach FETCH_HEAD >/dev/null 2>&1
+          test "$(git -C src rev-parse HEAD)" = "$REF"
+          rm -rf src/.git
+      - name: B
+        shell: pwsh
+        run: |
+          $log = Join-Path $env:RUNNER_TEMP 'b.log'
+          & pwsh -NoProfile -File .\src\desktop\build.ps1 *> $log
+          if ($LASTEXITCODE -ne 0) {
+            $codes = [regex]::Matches((Get-Content -Raw $log), '(?:CS|MSB|NU|WMC|XAML)\d{3,5}') | ForEach-Object Value | Sort-Object -Unique
+            if ($codes) { Write-Output ($codes -join ' ') }
+            Remove-Item $log -Force
+            throw 'B failed'
+          }
+          Remove-Item $log -Force
+          Write-Output 'B OK'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a
+          path: src/out-desktop/**
+          if-no-files-found: error
+          retention-days: 3
