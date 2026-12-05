@@ -21,7 +21,7 @@ jobs:
         env:
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
-          REF: '9d40d3f6cdb35c16e70f3330efab23376a5e6fc6'
+          REF: 'f45257c262d6ad73313337f9f9515f5de167309c'
         run: |
           set -euo pipefail
           set +x
