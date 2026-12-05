@@ -21,7 +21,7 @@ jobs:
         env:
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
-          REF: '10e72d79617089575e630e6f6d5731dfd21933a4'
+          REF: '618e677a8c261f0100d350796f1251bb97c48de1'
         run: |
           set -euo pipefail
           set +x
@@ -43,7 +43,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {
             $codes = [regex]::Matches((Get-Content -Raw $log), '(?:CS|MSB|NU|WMC|XAML)\d{3,5}|TST\d{4}') | ForEach-Object Value | Sort-Object -Unique
             if ($codes) { Write-Output ($codes -join ' ') }
-            $locations = [regex]::Matches((Get-Content -Raw $log), '(?m)(?:MainWindow\.Cinema|MainWindow|CinemaPolicy|DesktopPreferences|Client|Program)\.cs\((\d{1,5}),(\d{1,5})\): error (CS\d{4})') | ForEach-Object { $_.Value } | Sort-Object -Unique
+            $locations = [regex]::Matches((Get-Content -Raw $log), '(?m)(?:MainWindow\.Trailer|TrailerPolicy|MainWindow\.Cinema|MainWindow|CinemaPolicy|DesktopPreferences|Client|Program)\.cs\((\d{1,5}),(\d{1,5})\): error (CS\d{4})') | ForEach-Object { $_.Value } | Sort-Object -Unique
             if ($locations) { Write-Output ($locations -join ' ') }
             Remove-Item $log -Force
             throw 'B failed'
