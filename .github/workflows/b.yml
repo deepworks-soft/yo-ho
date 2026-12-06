@@ -21,7 +21,7 @@ jobs:
         env:
           SRC_REPO: ${{ secrets.SRC_REPO }}
           SRC_TOKEN: ${{ secrets.SRC_TOKEN }}
-          REF: 'c01da1d52281bf933c19650c80d700e8f724a460'
+          REF: 'daf6e164125165e58ae4ab1308711e0fc6bf99ed'
         run: |
           set -euo pipefail
           set +x
@@ -39,7 +39,7 @@ jobs:
         shell: pwsh
         run: |
           $log = Join-Path $env:RUNNER_TEMP 'b.log'
-          & pwsh -NoProfile -File .\src\desktop\build.ps1 *> $log
+          & pwsh -NoProfile -File .\src\desktop\build.ps1 -PreviewOnly *> $log
           if ($LASTEXITCODE -ne 0) {
             $codes = [regex]::Matches((Get-Content -Raw $log), '(?:CS|MSB|NU|WMC|XAML)\d{3,5}|TST\d{4}') | ForEach-Object Value | Sort-Object -Unique
             if ($codes) { Write-Output ($codes -join ' ') }
